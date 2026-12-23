@@ -61,23 +61,7 @@ sections, and remove the answered Open Questions, so the agent and the archived 
 
 ## Step 4: Implement
 
-First, split off what the local model can do. Skip this split, and give every step to the agent, if
-`LOCAL_LLM.md` is missing (local only, not in git) or `barrow --check` fails. Otherwise read `LOCAL_LLM.md`. For
-each picked plan, go through its `## Implementation Steps` and pick out
-steps that are **one self-contained job in one new file**: a pure function from a spec the plan spells out, a vitest
-file for a function the plan gives in full, or boilerplate that copies an entry the plan shows. Only take a step
-whose imports already exist in the tree, so it doesn't wait on another step. Leave everything else to the agent —
-any step that edits an existing file, spans files, needs the rest of the repo read, or changes the
-public API.
-
-For each qualifying step, check the target file doesn't exist yet, then run
-`barrow ask --plan plans/<slug>.md --step N > path/to/new-file.ts` (redirect, don't paste — pasting costs
-more tokens than writing the file yourself). Never redirect onto an existing file: it would replace the whole file.
-Then run `npx tsc -b`. If it needs more than one correction, delete the file and give that step to the agent instead.
-
-Tell the agent which steps you already did and what you changed, so it doesn't redo them.
-
-Then group the plans before spawning anything. Two plans whose `## Affected Files` both name a core file
+Group the plans before spawning anything. Two plans whose `## Affected Files` both name a core file
 (the text buffer, the renderer, input, or any file over ~500 lines) go to
 **one agent that implements both in order**, not one agent each. Every agent that reads
 a big file pays for all of it again, so two agents sharing it cost twice what one agent doing both jobs
@@ -166,8 +150,6 @@ existing entries use:
    - the Step 5 review findings (what the agents' own checks missed);
    - anything the agents couldn't test;
    - anything you had to improvise because this skill didn't cover it;
-   - which steps you gave the local model, and how much you had to fix afterwards (if it needed more than one
-     correction, say so — that's a signal to narrow what this skill delegates);
    - for each feature: its tier, model and rough duration, whether that model fitted, and any failed checks.
    If the run had no friction, say so in one line.
 2. **Manual testing feedback**: check `git log` since the previous entry for commits that fix features from earlier
@@ -183,7 +165,6 @@ Don't edit the skill files in this step.
 ## Step 8: Report to Phil
 
 - Each feature implemented, and which model did it.
-- Which steps the local model did, and what you had to correct.
 - The decisions Phil made in Step 3 and mid-build, by feature.
 - The key changes, including public API and `DOCUMENTATION.md` changes, and any deviations from the plan.
 - The results of the build, test and lint checks, and the review findings (fixed or left).

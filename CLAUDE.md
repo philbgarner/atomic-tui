@@ -39,21 +39,3 @@ scripts/recall.sh "glyph atlas fallback" --top 3
 
 Each line is `path | lines S-E | ~tokens | score | title`. Read only the lines you need (`sed -n 'S,Ep' path`). It
 needs llmhost; if it exits 2, fall back to grep.
-
-## The local LLM
-
-A 7B model runs on a LAN box (free, separate from the Claude quota) for self-contained grunt work. `barrow --check`
-verifies it. **Read `LOCAL_LLM.md` (local only, not in git) before delegating anything to it.** In short:
-
-- It has **no tools and no file access**, and a 16k context. It only knows what you paste.
-- It is good at one small pure function from a precise spec, a vitest file for a function you paste, and boilerplate
-  that copies a visible pattern.
-- It is bad at anything spanning files, async state, shaders, design decisions and API changes.
-- **It obeys the spec exactly, including a wrong one**, and its output is **a draft, never a merge**. Redirect it into
-  a new file, then type-check, test, lint and review it.
-
-```bash
-barrow ask --plan plans/x.md --step 3 > src/new-file.ts
-```
-
-If the box is down, do the work yourself. It is an optimisation, never a dependency.

@@ -1,7 +1,6 @@
 # atomic-tui documentation
 
-The public API: everything a host app can use. Windows and most controls are not built yet. Whoever
-changes the public API updates this file in the same change.
+The public API: everything a host app can use. Whoever changes the public API updates this file in the same change.
 
 ## 1. Overview
 
@@ -9,8 +8,8 @@ A text-mode UI library for the web. See `README.md` for the idea.
 
 ### Install
 
-A host app takes the library as a git dependency at a version tag. This needs the GitHub remote and the tag to exist
-first; neither does yet.
+A host app takes the library as a git dependency at a version tag. The GitHub repository is
+private, so whoever installs it needs access. If the install can't sign in to GitHub, run `gh auth setup-git` once.
 
 ```json
 "dependencies": {

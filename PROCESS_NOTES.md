@@ -146,7 +146,7 @@ another.
 - **Proposals:**
   - Remove the local model from both skills: the split at the start of Step 4, and its lines in Steps 7 and 8, in
     `run-planned-features`; the 7B sentence in the Step 5 constraints of `plan-features`. `CLAUDE.md`'s "The local LLM" section needs the
-    same edit, by Phil or on his word. `scripts/recall.sh` uses a different model and stays. [ Approved = NO ]
+    same edit, by Phil or on his word. `scripts/recall.sh` uses a different model and stays. [ Applied 2026-12-22 ]
 - **Token usage:** setup 0.15M, buffer and atlas 0.69M, renderer 0.55M, review 0.34M: 1.73M in total, against dc-edit medians of
   0.36M for a sonnet build and 2.2M for an opus one.
 

@@ -110,8 +110,7 @@ Use `SendMessage` to send each scout Phil's answers (plus any cross-plan decisio
 >   host has no hidden members or methods.
 > - Logic stays in pure, framework-free modules with vitest tests next to them (`*.test.ts`).
 > - Each `## Implementation Steps` entry is one file's worth of work, with signatures, return types and every branch
->   spelled out. `/run-planned-features` may hand a self-contained step to a local 7B model that follows a spec
->   exactly and cannot read the repo, so a vague step costs more than a detailed one.
+>   spelled out.
 >
 > ```markdown
 > ## Feature: [Name]
