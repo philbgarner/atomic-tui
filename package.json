@@ -1,0 +1,63 @@
+{
+  "name": "atomic-tui",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types/core/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/types/react/index.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./iife": "./dist/atomic-tui.iife.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "DOCUMENTATION.md",
+    "assets/fonts/LICENSE-IBM-VGA.txt"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && npm run build:lib",
+    "build:lib": "vite build -c vite.lib.config.ts && vite build -c vite.lib.config.ts --mode iife && tsc -p tsconfig.build.json",
+    "prepare": "npm run build:lib",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "check:shaders": "node scripts/shader-check.mjs",
+    "bake:font": "node scripts/bake-font.mjs assets/fonts/BmPlus_IBM_VGA_9x16.otb src/core/font/ibmVga9x16.ts --name \"IBM VGA 9x16\" --export ibmVga9x16 --import ../glyphs/bakedFont --credit \"IBM VGA 9x16 font from the Ultimate Oldschool PC Font Pack by VileR (int10h.org), CC BY-SA 4.0\" --licence \"CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/\""
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/node": "^24",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "eslint": "^9.39.4",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.4.0",
+    "happy-dom": "^21.0.4",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.73.0",
+    "vite": "^8.0.1",
+    "vitest": "^5.0.5"
+  }
+}

@@ -1,0 +1,15 @@
+node_modules
+dist
+*.tsbuildinfo
+# Local caches (scripts/recall.sh index)
+.cache/
+.DS_Store
+.claude/settings.local.json
+
+# Local LLM notes and barrow env (machine-specific, not shared)
+LOCAL_LLM.md
+.barrow.env
+
+# The `?host` demo: the exported level and where the game files are
+demo/game/
+demo/.env.local
