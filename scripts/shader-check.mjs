@@ -1,28 +1,15 @@
 // Open demo/shader-check/ in a headless browser and report its results. Exits 0 when all pass, 1 when not, 2 without a browser.
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { homedir, tmpdir } from 'node:os';
-import { delimiter, join } from 'node:path';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
+import { findBrowser } from './find-browser.mjs';
 
 const TIMEOUT_MS = 60_000;
 const repo = fileURLToPath(new URL('..', import.meta.url));
 const pictureDir = join(repo, '.cache/shader-check');
-
-function findBrowser() {
-  if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
-  const cache = join(homedir(), '.cache/ms-playwright');
-  const installed = (existsSync(cache) ? readdirSync(cache) : [])
-    .filter((name) => /^chromium-\d+$/.test(name))
-    .sort((a, b) => Number(b.slice(9)) - Number(a.slice(9)))
-    .map((name) => join(cache, name, 'chrome-linux64/chrome'));
-  const folders = (process.env.PATH ?? '').split(delimiter).filter(Boolean);
-  const onPath = ['google-chrome', 'chromium', 'chromium-browser'].flatMap((name) =>
-    folders.map((folder) => join(folder, name)),
-  );
-  return [...installed, ...onPath].find((path) => existsSync(path));
-}
 
 async function readJson(request) {
   const chunks = [];

@@ -10,12 +10,16 @@ import { InputDemo } from './InputDemo';
 import { MenusDemo } from './MenusDemo';
 import { ReactDemo } from './ReactDemo';
 import { RendererDemo } from './RendererDemo';
+import { Showcase } from './Showcase';
 import { WindowsDemo } from './WindowsDemo';
 
 export function App() {
   useEffect(() => {
     document.title = `atomic-tui demo ${VERSION}`;
   }, []);
+  // `?showcase=<name>` shows a scene of the README's screenshots.
+  const showcase = new URLSearchParams(window.location.search).get('showcase');
+  if (showcase !== null) return <Showcase name={showcase} />;
   // `?animation` shows the animation page.
   if (new URLSearchParams(window.location.search).has('animation')) return <AnimationDemo />;
   // `?effects` shows the shader effects.

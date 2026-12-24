@@ -1,8 +1,7 @@
 # atomic-tui
 
 A text-mode UI library for the web. It looks and works like an ASCII console, with true colour, custom glyphs and
-shaders. Status: everything first planned is built, but no real app uses it yet. `npm run dev` shows it, and
-`POTENTIAL_FEATURES.md` has what may come next.
+shaders. `npm run dev` shows it, and `POTENTIAL_FEATURES.md` has what may come next.
 
 ## The idea
 
@@ -13,6 +12,52 @@ shaders. Status: everything first planned is built, but no real app uses it yet.
 - **Shaders** do the drawing, so custom ones can be added on top for any effect.
 - **Animation** is built in. Things move cell by cell by default.
 - The font comes from the DOS fonts in the Ultimate Oldschool PC Font Pack.
+
+## Screenshots
+
+The dungeon map in the background stands in for a game. It is drawn with the library too.
+
+### Windows
+
+Drag them by the title and resize them by the corner. The text wraps again to fit, and scrolls when there is too much.
+
+![A window opens, is dragged, resized and closed](docs/screenshots/windows.gif)
+
+### Animation
+
+Fading in and out, opening, typing, moving cell by cell or gliding, and fading in steps.
+
+![A map fades in, a message types itself out, moves and fades, and everything fades out](docs/screenshots/animation.gif)
+
+### Shader effects
+
+`glow`, `wave`, `crt` and `dissolve` are ready-made, for one window or the whole screen. You can write your own.
+
+![A sign with each of the four effects in turn](docs/screenshots/effects.gif)
+
+### Game HUD
+
+Bars that show what was lost, a message log, and item grids with drag and drop.
+
+![A health bar drops, and a potion is dragged from the bag to the hotbar](docs/screenshots/inventory.gif)
+
+### Menus and lists
+
+Menus with submenus, tabs, lists and dialogs, for the mouse and the keyboard.
+
+![An open menu with a submenu, over a window with tabs](docs/screenshots/menus.png)
+
+### Form inputs
+
+Text fields, dropdowns, radio buttons, checkboxes, sliders and a colour picker.
+
+![A character form and an open colour picker](docs/screenshots/forms.png)
+
+### Themes
+
+Colours, frames and glyphs come from a theme.
+
+![The same window in three themes](docs/screenshots/themes.png)
 
 ## Where it fits
 
@@ -33,10 +78,11 @@ npm test        # the tests
 npm run lint    # ESLint
 npm run build   # type-check, then build the library into dist/
 npm run check:shaders   # run the shaders in a headless Chromium; pictures go to .cache/shader-check/
+npm run screenshots     # render the pictures above again, from demo/Showcase.tsx; needs ffmpeg
 ```
 
 The tests cannot run shaders, so run `check:shaders` after any change to `src/core/render/` or `src/core/effects/`, and look
-at the pictures. It needs an installed Chrome or Chromium; `CHROME_PATH` picks one.
+at the pictures. That and `screenshots` need an installed Chrome or Chromium; `CHROME_PATH` picks one.
 
 `DOCUMENTATION.md` says how a host app installs and imports the library.
 

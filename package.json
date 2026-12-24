@@ -32,6 +32,7 @@
     "test": "vitest run",
     "lint": "eslint .",
     "check:shaders": "node scripts/shader-check.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
     "bake:font": "node scripts/bake-font.mjs assets/fonts/BmPlus_IBM_VGA_9x16.otb src/core/font/ibmVga9x16.ts --name \"IBM VGA 9x16\" --export ibmVga9x16 --import ../glyphs/bakedFont --credit \"IBM VGA 9x16 font from the Ultimate Oldschool PC Font Pack by VileR (int10h.org), CC BY-SA 4.0\" --licence \"CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/\""
   },
   "peerDependencies": {
