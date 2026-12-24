@@ -1,5 +1,5 @@
 /** The library version; matches `version` in package.json. */
-export const VERSION: string = '0.1.0';
+export const VERSION: string = '0.1.1';
 
 export {
   CUSTOM_GLYPH_FIRST,

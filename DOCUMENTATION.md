@@ -12,7 +12,7 @@ A host app takes the library as a git dependency at a version tag.
 
 ```json
 "dependencies": {
-  "atomic-tui": "github:philbgarner/atomic-tui#v0.1.0"
+  "atomic-tui": "github:philbgarner/atomic-tui#v0.1.1"
 }
 ```
 
