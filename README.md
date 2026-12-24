@@ -38,8 +38,7 @@ npm run check:shaders   # run the shaders in a headless Chromium; pictures go to
 The tests cannot run shaders, so run `check:shaders` after any change to `src/core/render/` or `src/core/effects/`, and look
 at the pictures. It needs an installed Chrome or Chromium; `CHROME_PATH` picks one.
 
-`DOCUMENTATION.md` says how a host app installs and imports the library. The GitHub repository is private for now, so
-installing from it needs an account with access.
+`DOCUMENTATION.md` says how a host app installs and imports the library.
 
 ## Demo with a game
 
@@ -65,8 +64,10 @@ GAME_PACK=demo/game/Roguelike-tiles
 
 ## Credits and licence
 
+The library's own code is under the MIT licence: see [`LICENSE`](LICENSE).
+
 The built-in font is the IBM VGA 9x16 font from the Ultimate Oldschool PC Font Pack v2.2 by VileR
 (<https://int10h.org/oldschool-pc-fonts/>), licensed CC BY-SA 4.0. It is adapted here into
 `src/core/font/ibmVga9x16.ts`, under the same licence: see [`assets/fonts/LICENSE-IBM-VGA.txt`](assets/fonts/LICENSE-IBM-VGA.txt).
 
-The library's own code is not covered by that licence.
+An app that ships the built-in font has to credit it and keep it under that licence. The MIT licence doesn't cover it.

@@ -8,8 +8,7 @@ A text-mode UI library for the web. See `README.md` for the idea.
 
 ### Install
 
-A host app takes the library as a git dependency at a version tag. The GitHub repository is
-private, so whoever installs it needs access. If the install can't sign in to GitHub, run `gh auth setup-git` once.
+A host app takes the library as a git dependency at a version tag.
 
 ```json
 "dependencies": {
